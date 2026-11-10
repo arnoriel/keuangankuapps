@@ -10,6 +10,7 @@ import {
   getNextDueDate, getDaysUntil, recurringFrequencyLabel,
 } from '@/lib/utils';
 import { ExpenseCategory, RecurringExpense, SavingsGoal } from '@/lib/types';
+import AmountInput from '@/components/AmountInput';
 
 const GOAL_EMOJIS = ['🎯', '🏠', '🚗', '📱', '✈️', '💊', '📈', '💍', '🎓', '💰'];
 
@@ -83,7 +84,7 @@ function GoalCard({
         <div className="goal-edit-row">
           <div className="amount-input-wrapper" style={{ flex: 1 }}>
             <span className="amount-prefix" style={{ fontSize: 14 }}>Rp</span>
-            <input type="text" inputMode="numeric" className="amount-input" style={{ fontSize: 14 }}
+            <AmountInput className="amount-input" style={{ fontSize: 14 }}
               placeholder="0" value={rawAmt} onChange={handleAmtChange} autoFocus />
           </div>
           <button className="goal-save-btn" onClick={handleSave}>Simpan</button>
@@ -183,7 +184,7 @@ function AddGoalSheet({ onClose, onAdd }: { onClose: () => void; onAdd: (data: O
             <label className="form-label">Target Nominal</label>
             <div className="amount-input-wrapper">
               <span className="amount-prefix">Rp</span>
-              <input type="text" inputMode="numeric" className="amount-input"
+              <AmountInput className="amount-input"
                 placeholder="0" value={rawTarget} onChange={handleTargetChange} />
             </div>
           </div>
@@ -250,7 +251,7 @@ function AddRecurringSheet({ onClose, onAdd }: { onClose: () => void; onAdd: (da
             <label className="form-label">Nominal</label>
             <div className="amount-input-wrapper">
               <span className="amount-prefix">Rp</span>
-              <input type="text" inputMode="numeric" className="amount-input"
+              <AmountInput className="amount-input"
                 placeholder="0" value={rawAmount} onChange={handleAmtChange} />
             </div>
           </div>

@@ -8,6 +8,7 @@ import { nonCashTotal } from '@/lib/subBalance';
 import { WalletType } from '@/lib/types';
 import { formatRupiah, parseAmountInput } from '@/lib/utils';
 import SheetPortal from './SheetPortal';
+import AmountInput from '@/components/AmountInput';
 
 interface Props {
   wallet: WalletType;
@@ -65,10 +66,8 @@ export default function EditSaldoSheet({ wallet, onClose }: Props) {
             <label className="form-label">Nominal Baru</label>
             <div className="amount-input-wrapper">
               <span className="amount-prefix">Rp</span>
-              <input
+              <AmountInput
                 ref={inputRef}
-                type="text"
-                inputMode="numeric"
                 className="amount-input"
                 placeholder="0"
                 value={rawAmount}

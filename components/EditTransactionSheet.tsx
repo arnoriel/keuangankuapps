@@ -7,6 +7,7 @@ import { useWallet } from '@/context/WalletContext';
 import { Transaction, IncomeCategory, ExpenseCategory, IncomePeriod, WalletType } from '@/lib/types';
 import { formatRupiah, parseAmountInput, INCOME_CATEGORIES, EXPENSE_CATEGORIES } from '@/lib/utils';
 import SheetPortal from './SheetPortal';
+import AmountInput from '@/components/AmountInput';
 
 interface Props {
   tx: Transaction;
@@ -91,7 +92,7 @@ export default function EditTransactionSheet({ tx, onClose }: Props) {
               <label className="form-label">Jumlah</label>
               <div className="amount-input-wrapper">
                 <span className="amount-prefix">Rp</span>
-                <input ref={inputRef} type="text" inputMode="numeric" className="amount-input"
+                <AmountInput ref={inputRef} className="amount-input"
                   placeholder="0" value={rawAmount} onChange={handleAmountChange} />
               </div>
             </div>

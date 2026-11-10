@@ -83,6 +83,7 @@ export function useInfiniteCarousel({
     const pos = Math.round(el.scrollLeft / (getPitch() || 1));
     if (pos <= 0) jumpTo(count);
     else if (pos >= count + 1) jumpTo(1);
+    else if (Math.abs(el.scrollLeft - pos * getPitch()) > 1) jumpTo(pos);
     else posRef.current = pos;
   }, [count, getPitch, jumpTo]);
 

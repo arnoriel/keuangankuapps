@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import BottomNav from './BottomNav';
 import AddTransactionSheet from './AddTransactionSheet';
 import SplashScreen from './SplashScreen';
+import NumPad from './NumPad';
 import LockScreen from './LockScreen';
 import AccountWelcomeOverlay from './AccountWelcomeOverlay';
 import { useLockState } from '@/hooks/useLockState';
@@ -37,6 +38,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       {showAddSheet && (
         <AddTransactionSheet onClose={() => setShowAddSheet(false)} />
       )}
+      <NumPad />
     </div>
   );
 }

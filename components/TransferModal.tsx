@@ -7,6 +7,7 @@ import { formatRupiah, parseAmountInput } from '@/lib/utils';
 import { WalletType, SubBalance } from '@/lib/types';
 import PlatformIcon from './PlatformIcon';
 import SheetPortal from './SheetPortal';
+import AmountInput from '@/components/AmountInput';
 
 interface Props {
   onClose: () => void;
@@ -162,10 +163,8 @@ export default function TransferModal({ onClose }: Props) {
               </div>
               <div className={`amount-input-wrapper ${isInsufficient ? 'input-error' : ''}`}>
                 <span className="amount-prefix">Rp</span>
-                <input
+                <AmountInput
                   ref={inputRef}
-                  type="text"
-                  inputMode="numeric"
                   className="amount-input"
                   placeholder="0"
                   value={rawAmount}

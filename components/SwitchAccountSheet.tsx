@@ -9,6 +9,7 @@ import { getAccountTotal, validateAccountName, MAX_ACCOUNTS, type AccountNameErr
 import { formatRupiah, parseAmountInput } from '@/lib/utils';
 import { haptics } from '@/lib/haptics';
 import SheetPortal from './SheetPortal';
+import AmountInput from '@/components/AmountInput';
 
 interface Props {
   onClose: () => void;
@@ -29,10 +30,8 @@ function RupiahField({ value, onChange, onEnter }: { value: string; onChange: (v
   return (
     <div className="amount-input-wrapper">
       <span className="amount-prefix">Rp</span>
-      <input
+      <AmountInput
         className="amount-input"
-        type="text"
-        inputMode="numeric"
         placeholder="0"
         value={value}
         autoFocus

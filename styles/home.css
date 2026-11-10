@@ -51,10 +51,12 @@
 }
 
 /* Efek 3D: kartu di samping miring + mengecil, kartu tengah fokus.
-   Pakai scroll-driven animation (GPU, tanpa JS) — fallback: tampil flat. */
+   Pakai scroll-driven animation (GPU, tanpa JS) — fallback: tampil flat.
+   Animasi ditaruh di anak (bukan .saldo-slide) supaya snap area slide tidak
+   ikut ter-transform → posisi akhir auto-slide tetap persis center. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .saldo-slide {
+    .saldo-slide > * {
       animation: saldo-slide-focus linear both;
       animation-timeline: view(inline);
     }

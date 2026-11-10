@@ -9,6 +9,7 @@ import {
 } from '@/lib/accountNumber';
 import PlatformIcon from './PlatformIcon';
 import SheetPortal from './SheetPortal';
+import AmountInput from '@/components/AmountInput';
 
 interface FormProps {
   platformSlug: string;
@@ -67,10 +68,7 @@ export function SubCardDetailForm({
         </label>
         <div className={`amount-input-wrapper${error ? ' input-error' : ''}`}>
           <i className={`fa-solid ${field.icon} account-input-icon`} />
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="off"
+          <AmountInput
             className="amount-input account-input"
             placeholder={field.placeholder}
             value={formatAccountNumber(value)}

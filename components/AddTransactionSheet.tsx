@@ -9,6 +9,7 @@ import { formatRupiah, parseAmountInput, INCOME_CATEGORIES, EXPENSE_CATEGORIES }
 import { cashSubCardId } from '@/lib/subBalance';
 import PlatformIcon from './PlatformIcon';
 import SheetPortal from './SheetPortal';
+import AmountInput from '@/components/AmountInput';
 
 type Step = 'choose' | 'income' | 'expense' | 'success';
 
@@ -136,7 +137,7 @@ export default function AddTransactionSheet({ onClose }: Props) {
               <label className="form-label">Jumlah</label>
               <div className="amount-input-wrapper">
                 <span className="amount-prefix">Rp</span>
-                <input ref={inputRef} type="text" inputMode="numeric" className="amount-input"
+                <AmountInput ref={inputRef} className="amount-input"
                   placeholder="0" value={rawAmount} onChange={handleAmountChange} />
               </div>
             </div>
@@ -195,7 +196,7 @@ export default function AddTransactionSheet({ onClose }: Props) {
               <label className="form-label">Jumlah</label>
               <div className="amount-input-wrapper">
                 <span className="amount-prefix">Rp</span>
-                <input ref={inputRef} type="text" inputMode="numeric" className="amount-input"
+                <AmountInput ref={inputRef} className="amount-input"
                   placeholder="0" value={rawAmount} onChange={handleAmountChange} />
               </div>
             </div>
