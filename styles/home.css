@@ -539,3 +539,66 @@
   background: linear-gradient(100deg, rgba(255,255,255,0.18) 30%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0.18) 70%);
   background-size: 200% 100%;
 }
+/* ==========================================================================
+   DAY RETURN — persentase naik/turun total saldo hari ini (reset 00:00)
+   Ukuran angka = 50% dari .saldo-card-amount (29px → 14.5px)
+   ========================================================================== */
+.saldo-card-total .saldo-card-top > div:first-child { min-width: 0; }
+
+.saldo-amount-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+
+.day-return {
+  --dr: 255, 255, 255;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 3px 8px 3px 6px;
+  border-radius: 99px;
+  color: rgb(var(--dr));
+  background: rgba(var(--dr), 0.16);
+  border: 1px solid rgba(var(--dr), 0.32);
+  box-shadow: 0 0 14px rgba(var(--dr), 0.22);
+  transition: color 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.day-return i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  font-size: 13px;
+  line-height: 1;
+  position: relative;
+}
+/* glyph caret FA digambar off-center di em-box → kompensasi optik */
+.day-return-up i          { top: 0.09em; }
+.day-return-down-warn i,
+.day-return-down-danger i { top: -0.09em; }
+
+.day-return-up          { --dr: 52, 211, 153; }
+.day-return-down-warn   { --dr: 251, 191, 36; }
+.day-return-down-danger { --dr: 248, 113, 113; }
+.day-return-flat        { --dr: 255, 255, 255; opacity: 0.8; }
+
+.day-return-up i          { animation: day-return-nudge-up 1.8s ease-in-out infinite; }
+.day-return-down-warn i,
+.day-return-down-danger i { animation: day-return-nudge-down 1.8s ease-in-out infinite; }
+
+@keyframes day-return-nudge-up   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes day-return-nudge-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .day-return i { animation: none; }
+}

@@ -146,12 +146,7 @@ export function saveOnboarding(
   localStorage.setItem(ACTIVE_ACCOUNT_KEY, MAIN_ACCOUNT_ID); // onboarding selalu untuk akun utama
 
   // Tulis saldo awal ke AppState
-  const state = getState();
-  const next: AppState = {
-    ...state,
-    saldoPegangan,
-    saldoTabungan,
-  };
+  const next = resetToCash({ ...getState(), saldoPegangan, saldoTabungan });
   setState(next);
   return next;
 }

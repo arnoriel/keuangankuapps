@@ -28,6 +28,24 @@ const AUTO_SLIDE_MS = 5000;
 const LOOP_SLIDES: SlideKey[] = [SLIDES[SLIDES.length - 1], ...SLIDES, SLIDES[0]];
 
 const RECENT_TX_LIMIT = 5;
+const MAX_PCT_BP = 99_999;
+
+type DayTone = 'up' | 'down-warn' | 'down-danger' | 'flat';
+
+function getDayReturn(delta: number, total: number) {
+  const opening = total - delta;
+  const tone: DayTone =
+    delta > 0 ? 'up' : delta === 0 ? 'flat' : total < 0 ? 'down-danger' : 'down-warn';
+  const bp = opening === 0
+    ? null
+    : Math.max(-MAX_PCT_BP, Math.min(MAX_PCT_BP, Math.round((delta / Math.abs(opening)) * 10_000)));
+  return { tone, bp };
+}
+
+const PCT_FORMAT = new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const TONE_ICON: Record<DayTone, string> = {
+  up: 'fa-caret-up', 'down-warn': 'fa-caret-down', 'down-danger': 'fa-caret-down', flat: 'fa-minus',
+};
 
 const FEATURES = [
   { href: '/app/incomes',    label: 'Stream Pemasukkan',     icon: 'fa-money-bill-trend-up', color: 'var(--green-light)', bg: 'var(--green-subtle)' },
@@ -87,6 +105,12 @@ export default function DashboardPage() {
   const animatedMonthExpense = useCountUp(wallet.monthExpense, { disabled: !wallet.isReady });
   const animatedTodayIncome = useCountUp(wallet.todayIncome, { disabled: !wallet.isReady });
 
+  const dayReturn = getDayReturn(wallet.todayDelta, wallet.totalSaldo);
+  const animatedBp = useCountUp(dayReturn.bp ?? 0, { disabled: !wallet.isReady });
+  const dayPct = dayReturn.bp === null
+    ? 'Baru'
+    : `${animatedBp > 0 ? '+' : animatedBp < 0 ? '-' : ''}${PCT_FORMAT.format(Math.abs(animatedBp) / 100)}%`;
+
   const maskTotal = (amount: number) =>
     hideTotal ? '••••••' : formatRupiah(amount);
   const maskMonthIncome = (amount: number) =>
@@ -131,7 +155,17 @@ export default function DashboardPage() {
                 <i className="fa-solid fa-layer-group" />
                 Total Saldo
               </div>
-              <div className="saldo-card-amount">{maskTotal(animatedTotal)}</div>
+              <div className="saldo-amount-row">
+                <div className="saldo-card-amount">{maskTotal(animatedTotal)}</div>
+                <span
+                  className={`day-return day-return-${dayReturn.tone}`}
+                  title="Perubahan saldo hari ini"
+                  aria-label={hideTotal ? 'Perubahan saldo hari ini disembunyikan' : `Perubahan saldo hari ini ${dayPct}`}
+                >
+                  <i className={`fa-solid ${TONE_ICON[dayReturn.tone]}`} />
+                  {hideTotal ? '•••' : dayPct}
+                </span>
+              </div>
             </div>
             <button
               className="saldo-card-icon-btn"

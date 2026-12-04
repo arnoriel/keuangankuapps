@@ -9,11 +9,14 @@ import {
 import * as storage from '@/lib/storage';
 import { toLocalDateStr } from '@/lib/utils';
 import { getSubBalances } from '@/lib/subBalance';
+import { useDayKey } from '@/hooks/useDayKey';
 import type { TransactionEditData } from '@/lib/storage';
 
 interface WalletContextType extends AppState {
   totalSaldo: number;
   todayIncome: number;
+  /** Perubahan total saldo hari ini (income − expense ± koreksi manual). Transfer/realokasi netral. */
+  todayDelta: number;
   monthIncome: number;
   monthExpense: number;
   /** false selagi state awal belum selesai dibaca dari localStorage */
@@ -60,20 +63,24 @@ interface WalletContextType extends AppState {
 
 const WalletContext = createContext<WalletContextType | null>(null);
 
-function computeStats(state: AppState) {
+function computeStats(state: AppState, today: string) {
   const now = new Date();
-  const today = toLocalDateStr(now);
   const monthStart = toLocalDateStr(new Date(now.getFullYear(), now.getMonth(), 1));
 
-  let todayIncome = 0, monthIncome = 0, monthExpense = 0;
+  let todayIncome = 0, todayDelta = 0, monthIncome = 0, monthExpense = 0;
   for (const tx of state.transactions) {
+    const isToday = tx.date === today;
     if (tx.type === 'income') {
-      if (tx.date === today) todayIncome += tx.amount;
+      if (isToday) { todayIncome += tx.amount; todayDelta += tx.amount; }
       if (tx.date >= monthStart) monthIncome += tx.amount;
     }
-    if (tx.type === 'expense' && tx.date >= monthStart) monthExpense += tx.amount;
+    if (tx.type === 'expense') {
+      if (isToday) todayDelta -= tx.amount;
+      if (tx.date >= monthStart) monthExpense += tx.amount;
+    }
+    if (tx.type === 'adjustment' && isToday) todayDelta += tx.amount;
   }
-  return { todayIncome, monthIncome, monthExpense };
+  return { todayIncome, todayDelta, monthIncome, monthExpense };
 }
 
 export function WalletProvider({ children }: { children: ReactNode }) {
@@ -208,7 +215,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setWalletState(storage.deleteGoal(id));
   }, []);
 
-  const stats = computeStats(walletState);
+  const dayKey = useDayKey();
+  const stats = computeStats(walletState, dayKey);
   const activeAccountName = accounts.find(a => a.id === activeAccountId)?.name ?? '';
 
   return (
